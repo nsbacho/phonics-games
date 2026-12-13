@@ -13,6 +13,8 @@ The child picks a sound group and sees its word pairs, with the differing letter
 The child hears one word and taps which of two look-alike words it was, such as man/men, pin/bin or sin/sing. There are 9 sound groups plus an all-mixed option. Each round has 10 questions. A right answer plays a chime and moves on automatically. A wrong answer shows the correct word with the differing letter highlighted, and the child can tap both words to hear the difference.
 
 All audio is recordings of a real voice, not computer speech.
+### Hungry Frog
+The child hears a word and taps one of two flies. The frog's tongue grabs it: the right word gets a happy burp and the streak grows, the wrong word gets spat out and ends the run. The longest streak is saved on the device. Word pairs come from all Sound Twins groups.
 
 ## Project layout
 
@@ -20,6 +22,7 @@ All audio is recordings of a real voice, not computer speech.
 index.html            Home page linking to each game
 sound-twins-practice/ Sound Twins Practice (index.html, styles.css, app.js)
 sound-twins/          Sound Twins Quiz (index.html, styles.css, app.js)
+frog/                 Hungry Frog (index.html, styles.css, app.js)
 data/pairs.js         Word pairs used by both Sound Twins pages
 audio/words/          One recording per word: <word>.mp3
 tools/                Scripts for processing new recordings
