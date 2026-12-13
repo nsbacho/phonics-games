@@ -39,7 +39,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .set .pair { font-family: var(--font-word); font-weight: 700; font-size: 30px; line-height: 1.1; }
 .set .sub { font-size: 14px; color: var(--ink-soft); }
 .set .ex { font-family: var(--font-word); font-size: 15px; color: var(--ink-soft); }
-.set .best { font-size: 14px; font-weight: 700; }
+.set .best { font-size: 20px; letter-spacing: 2px; line-height: 1.2; }
+.set .best .off { opacity: .25; }
 .set.mix { background: var(--sun); grid-column: 1 / -1; text-align: center; justify-items: center; }
 .set.mix .pair { font-family: var(--font-ui); font-weight: 800; font-size: 26px; }
 .set.mix .sub { color: var(--ink); }

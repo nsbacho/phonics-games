@@ -65,6 +65,9 @@ function mark(w, o) {
   let j = 0; while (j < w.length - i && j < o.length - i && w[w.length - 1 - j] === o[o.length - 1 - j]) j++;
   return esc(w.slice(0, i)) + '<span class="hl">' + esc(w.slice(i, w.length - j)) + '</span>' + esc(w.slice(w.length - j));
 }
+const starCount = score => score >= 9 ? 3 : score >= 7 ? 2 : 1;
+// best result as stars on a group button; faded stars if the group hasn't been played
+const bestStars = id => `<span class="best" aria-label="${best[id] != null ? 'Best: ' + starCount(best[id]) + ' of 3 stars' : 'Not played yet'}">${stars(best[id] != null ? starCount(best[id]) : 0)}</span>`;
 function stars(n) { let h = ''; for (let i = 0; i < 3; i++) h += i < n ? '⭐' : '<span class="off">⭐</span>'; return h; }
 
 function makeRound(setId) {
@@ -96,14 +99,14 @@ function homeHtml() {
     <button class="stk set mix" data-act="start" data-id="mix">
       <span class="pair">Mix them all</span>
       <span class="sub">Practice every sound together</span>
-      ${best.mix != null ? `<span class="best">Best: ${best.mix} / ${ROUND}</span>` : ''}
+      ${bestStars('mix')}
     </button>
     ${SETS.map(s => `
       <button class="stk set" data-act="start" data-id="${s.id}">
         <span class="pair">${esc(s.pair)}</span>
         <span class="sub">${s.sub}</span>
         <span class="ex">${s.pairs.slice(0, 2).map(p => esc(p.join('/'))).join(', ')}</span>
-        ${best[s.id] != null ? `<span class="best">Best: ${best[s.id]} / ${ROUND}</span>` : ''}
+        ${bestStars(s.id)}
       </button>`).join('')}
   </div>`;
 }
@@ -138,7 +141,7 @@ function playHtml() {
 }
 
 function resultHtml() {
-  const n = game.score, s = n >= 9 ? 3 : n >= 7 ? 2 : 1;
+  const n = game.score, s = starCount(n);
   const missed = game.items.filter(it => it.result === 'no');
   const seen = new Set(); const uniq = missed.filter(it => { const k = it.pair.slice().sort().join('/'); if (seen.has(k)) return false; seen.add(k); return true; });
   return `
