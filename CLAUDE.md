@@ -8,7 +8,7 @@
 ## Conventions
 - Plain HTML, CSS and JavaScript. No build step, no framework, no npm dependencies. GitHub Pages serves the repo root.
 - Each game lives in its own folder with `index.html`, `styles.css`, `app.js`. Shared data goes in `data/`.
-- UI text for children is short Traditional Chinese (zh-Hant). English appears only as the words being learned.
+- All text is in English, kept short and simple for young learners (the owner asked for no Chinese in the app).
 - English words are set in the Andika font (single-story a and g, made for early readers). UI text uses Baloo 2.
 - Audio is the owner's own recordings only, one file per word at `audio/words/<word>.mp3`. Do not add computer speech (Web Speech API or TTS). Every word used in a game must have a recording.
 - Use one reused `Audio` element for playback, so iPhone keeps it unlocked after the first tap.

@@ -87,23 +87,23 @@ function render() {
 
 function homeHtml() {
   return `
-  <a class="back" href="../">← 所有遊戲</a>
+  <a class="back" href="../">← All games</a>
   <div class="title">
     <h1><span class="en">Sound Twins</span></h1>
-    <p>聽一聽，選出你聽到的字</p>
+    <p>Listen and pick the word you hear</p>
   </div>
   <div class="sets">
     <button class="stk set mix" data-act="start" data-id="mix">
-      <span class="pair">全部混合</span>
-      <span class="sub">所有的音一起練習</span>
-      ${best.mix != null ? `<span class="best">最佳：${best.mix} / ${ROUND}</span>` : ''}
+      <span class="pair">Mix them all</span>
+      <span class="sub">Practice every sound together</span>
+      ${best.mix != null ? `<span class="best">Best: ${best.mix} / ${ROUND}</span>` : ''}
     </button>
     ${SETS.map(s => `
       <button class="stk set" data-act="start" data-id="${s.id}">
         <span class="pair">${esc(s.pair)}</span>
         <span class="sub">${s.sub}</span>
         <span class="ex">${s.pairs.slice(0, 2).map(p => esc(p.join('/'))).join(', ')}</span>
-        ${best[s.id] != null ? `<span class="best">最佳：${best[s.id]} / ${ROUND}</span>` : ''}
+        ${best[s.id] != null ? `<span class="best">Best: ${best[s.id]} / ${ROUND}</span>` : ''}
       </button>`).join('')}
   </div>`;
 }
@@ -111,7 +111,7 @@ function homeHtml() {
 function playHtml() {
   const q = game.items[game.i];
   const answered = q.result != null;
-  const label = game.setId === 'mix' ? '全部混合' : SETS.find(s => s.id === game.setId).pair;
+  const label = game.setId === 'mix' ? 'Mix' : SETS.find(s => s.id === game.setId).pair;
   const cls = w => {
     if (!answered) return '';
     if (w === q.target) return q.result === 'ok' ? 'right' : 'right reveal';
@@ -120,19 +120,19 @@ function playHtml() {
   };
   return `
   <div class="top">
-    <button class="stk icon" data-act="home" aria-label="回首頁">✕</button>
-    <div class="dots" aria-label="第 ${game.i + 1} 題，共 ${ROUND} 題">${game.items.map((it, k) => `<i class="${it.result || (k === game.i ? 'now' : '')}"></i>`).join('')}</div>
+    <button class="stk icon" data-act="home" aria-label="Home">✕</button>
+    <div class="dots" aria-label="Question ${game.i + 1} of ${ROUND}">${game.items.map((it, k) => `<i class="${it.result || (k === game.i ? 'now' : '')}"></i>`).join('')}</div>
     <span class="tag en">${esc(label)}</span>
   </div>
   <div class="play">
-    <button class="stk speaker" data-act="replay" aria-label="再聽一次">🔊</button>
-    <div class="hint">${answered ? '點一下字，可以再聽' : '再聽一次'}</div>
+    <button class="stk speaker" data-act="replay" aria-label="Listen again">🔊</button>
+    <div class="hint">${answered ? 'Tap a word to hear it' : 'Tap to listen again'}</div>
     <div class="words">
       ${q.pair.map((w, k) => `<button class="stk word ${cls(w)}" data-act="pick" data-w="${esc(w)}"><span>${answered ? mark(w, q.pair[1 - k]) : esc(w)}</span></button>`).join('')}
     </div>
     <div class="feedback">
-      ${answered && q.result === 'no' ? `<p>你聽到的是 <span class="en">${esc(q.target)}</span></p><button class="stk go" data-act="next">下一題 →</button>` : ''}
-      ${answered && q.result === 'ok' ? '<p>答對了！</p>' : ''}
+      ${answered && q.result === 'no' ? `<p>The word was <span class="en">${esc(q.target)}</span></p><button class="stk go" data-act="next">Next →</button>` : ''}
+      ${answered && q.result === 'ok' ? '<p>Correct!</p>' : ''}
     </div>
   </div>`;
 }
@@ -144,13 +144,13 @@ function resultHtml() {
   return `
   <div class="result">
     <div class="stars">${stars(s)}</div>
-    <h2>${s === 3 ? '太棒了！' : s === 2 ? '很好！' : '再試一次吧！'}</h2>
-    <p>答對 ${n} / ${ROUND} 題</p>
-    ${uniq.length ? `<p>點一下，再聽聽看這些字：</p>
+    <h2>${s === 3 ? 'Amazing!' : s === 2 ? 'Great job!' : 'Try again!'}</h2>
+    <p>${n} / ${ROUND} correct</p>
+    ${uniq.length ? `<p>Tap to hear these words again:</p>
       <div class="missed">${uniq.map(it => it.pair.map(w => `<button class="stk" data-act="hear" data-w="${esc(w)}">${esc(w)}</button>`).join('')).join('<span style="align-self:center">·</span>')}</div>` : ''}
     <div class="row">
-      <button class="stk btn go" data-act="again">再玩一次</button>
-      <button class="stk btn" data-act="home">換一組</button>
+      <button class="stk btn go" data-act="again">Play again</button>
+      <button class="stk btn" data-act="home">Pick another</button>
     </div>
   </div>`;
 }
