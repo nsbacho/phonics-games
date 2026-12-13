@@ -90,7 +90,7 @@ function homeHtml() {
   <a class="back" href="../">← All games</a>
   <div class="title">
     <h1><span class="en">Sound Twins</span></h1>
-    <p>Listen and pick the word you hear</p>
+    <p>Listen and choose the word you hear.</p>
   </div>
   <div class="sets">
     <button class="stk set mix" data-act="start" data-id="mix">
