@@ -1,17 +1,20 @@
-/* Sound Twins: one-screen listening game. A sunny "speaker" button on top, two big word cards below. Words set in Andika (single-story a, made for early readers). */
+/* Sound Twins: one-screen listening game. An indigo "speaker" button on top, two big word cards below.
+   Theme "Calm and clean": white page, one indigo accent, thin borders, Lexend for UI text.
+   Words set in Andika (single-story a, made for early readers). */
 :root {
-  --bg: #E4F2FB;
-  --ink: #1B2F45;
-  --ink-soft: #566B80;
-  --card: #FFFFFF;
-  --sun: #FFC93C;
-  --green: #2E9E62;
-  --green-soft: #D4F1DF;
-  --red: #E2533E;
-  --red-soft: #FBDCD6;
-  --chip: #CFE5F4;
+  --bg: #FFFFFF;
+  --ink: #1E1B4B;
+  --ink-soft: #6B7280;
+  --card: #F8F7FF;
+  --line: #E0E7FF;
+  --accent: #4F46E5;
+  --accent-soft: #EEF2FF;
+  --green: #059669;
+  --green-soft: #ECFDF5;
+  --red: #DC2626;
+  --red-soft: #FEF2F2;
   --font-word: 'Andika', 'Comic Sans MS', system-ui, sans-serif;
-  --font-ui: 'Baloo 2', system-ui, sans-serif;
+  --font-ui: 'Lexend', system-ui, sans-serif;
   color-scheme: light;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
@@ -22,54 +25,58 @@ html, body { height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 17px; line-height: 1.4; -webkit-tap-highlight-color: transparent; }
 #app { min-height: 100%; max-width: 720px; margin: 0 auto; box-sizing: border-box; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px 28px; display: flex; flex-direction: column; gap: 20px; }
 button { font: inherit; color: inherit; cursor: pointer; }
-:focus-visible { outline: 3px solid #2F7FC1; outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .en { font-family: var(--font-word); font-weight: 700; }
 
-.stk { background: var(--card); border: 3px solid var(--ink); border-radius: 20px; box-shadow: 0 5px 0 var(--ink); transition: transform .08s, box-shadow .08s; }
-.stk:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
+.stk { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; transition: transform .08s, background-color .08s; }
+.stk:active:not(:disabled) { transform: scale(.98); background: var(--accent-soft); }
 .stk:disabled { cursor: default; }
 
 /* home */
 .title { text-align: center; display: grid; gap: 2px; padding-top: 6px; }
-.title h1 { margin: 0; font-size: 38px; font-weight: 800; line-height: 1; }
+.title h1 { margin: 0; font-size: 34px; font-weight: 700; line-height: 1.1; letter-spacing: -1px; }
 .title h1 .en { font-weight: 700; }
-.title p { margin: 0; color: var(--ink-soft); font-size: 17px; }
+.title p { margin: 0; color: var(--ink-soft); font-size: 17px; font-weight: 400; }
 .sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
 .set { padding: 14px 16px 12px; text-align: left; display: grid; gap: 4px; }
-.set .pair { font-family: var(--font-word); font-weight: 700; font-size: 30px; line-height: 1.1; }
+.set .pair { font-family: var(--font-word); font-weight: 700; font-size: 30px; line-height: 1.1; color: var(--accent); }
 .set .sub { font-size: 14px; color: var(--ink-soft); }
 .set .ex { font-family: var(--font-word); font-size: 15px; color: var(--ink-soft); }
 .set .best { font-size: 18px; line-height: 1.2; display: flex; gap: 2px; }
 .set .best .off { opacity: .25; }
-.set.mix { background: var(--sun); grid-column: 1 / -1; text-align: center; justify-items: center; }
-.set.mix .pair { font-family: var(--font-ui); font-weight: 800; font-size: 26px; }
-.set.mix .sub { color: var(--ink); }
+.set.mix { background: var(--accent); border-color: var(--accent); color: #fff; grid-column: 1 / -1; text-align: center; justify-items: center; }
+.set.mix:active:not(:disabled) { background: #4338CA; }
+.set.mix .pair { font-family: var(--font-ui); font-weight: 700; font-size: 26px; color: #fff; }
+.set.mix .sub { color: #fff; }
+.set.mix .best .off { opacity: .35; filter: grayscale(1); }
 
 /* play */
 .top { display: flex; align-items: center; gap: 12px; }
 .icon { width: 50px; height: 50px; padding: 0; display: grid; place-items: center; font-size: 22px; flex: none; }
 .dots { flex: 1; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; min-width: 0; }
-.dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); background: var(--card); }
+.dots i { width: 10px; height: 10px; border-radius: 5px; background: var(--line); transition: width .15s; }
 .dots i.ok { background: var(--green); }
 .dots i.no { background: var(--red); }
-.dots i.now { background: var(--sun); }
+.dots i.now { background: var(--accent); width: 24px; }
 .tag { font-size: 15px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
 .play { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; }
-.speaker { width: 140px; height: 140px; border-radius: 50%; background: var(--sun); font-size: 60px; padding: 0; display: grid; place-items: center; }
+.speaker { width: 140px; height: 140px; border-radius: 32px; background: var(--accent); border: none; box-shadow: 0 0 0 12px var(--accent-soft); font-size: 60px; padding: 0; display: grid; place-items: center; }
+.speaker:active:not(:disabled) { background: #4338CA; }
 .speaker.talking { animation: pulse .9s ease-in-out infinite; }
 @keyframes pulse { 50% { transform: scale(1.06); } }
-.hint { margin-top: -18px; color: var(--ink-soft); font-weight: 700; font-size: 16px; }
+.hint { margin-top: -18px; color: var(--ink-soft); font-weight: 500; font-size: 16px; }
 .words { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; width: 100%; max-width: 560px; }
-.word { font-family: var(--font-word); font-weight: 700; font-size: clamp(48px, 13vw, 84px); line-height: 1; padding: 30px 8px; display: grid; place-items: center; min-width: 0; }
-.word.right { background: var(--green-soft); border-color: var(--green); box-shadow: 0 5px 0 var(--green); animation: pop .35s; }
-.word.wrong { background: var(--red-soft); border-color: var(--red); box-shadow: 0 5px 0 var(--red); animation: shake .35s; }
+.word { background: #fff; border-width: 2px; font-family: var(--font-word); font-weight: 700; font-size: clamp(48px, 13vw, 84px); line-height: 1; padding: 30px 8px; display: grid; place-items: center; min-width: 0; }
+.word.right { background: var(--green-soft); border-color: var(--green); animation: pop .35s; }
+.word.wrong { background: var(--red-soft); border-color: var(--red); animation: shake .35s; }
 .word .hl { color: var(--red); }
 .word.right .hl, .word.reveal .hl { color: var(--green); }
 @keyframes pop { 40% { transform: scale(1.08); } }
 @keyframes shake { 20%,60% { transform: translateX(-7px); } 40%,80% { transform: translateX(7px); } }
 .feedback { min-height: 64px; display: grid; justify-items: center; gap: 10px; text-align: center; }
-.feedback p { margin: 0; font-weight: 700; font-size: 18px; }
-.go { background: var(--green); color: var(--card); padding: 10px 26px; font-weight: 800; font-size: 20px; }
+.feedback p { margin: 0; font-weight: 600; font-size: 18px; }
+.go { background: var(--accent); border-color: var(--accent); color: #fff; padding: 10px 26px; font-weight: 600; font-size: 20px; }
+.go:active:not(:disabled) { background: #4338CA; }
 
 /* result */
 .result { flex: 1; display: grid; place-content: center; justify-items: center; gap: 16px; text-align: center; }
@@ -77,12 +84,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .off { opacity: .2; }
 .star { display: inline-block; position: relative; }
 .star.half .fill { position: absolute; left: 0; top: 0; width: 50%; overflow: hidden; }
-.result h2 { margin: 0; font-size: 34px; font-weight: 800; }
+.result h2 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -.5px; }
 .result p { margin: 0; color: var(--ink-soft); font-size: 18px; }
 .missed { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 520px; }
-.missed button { font-family: var(--font-word); font-weight: 700; font-size: 22px; padding: 4px 14px; border-radius: 14px; border-width: 2px; box-shadow: 0 3px 0 var(--ink); }
+.missed button { font-family: var(--font-word); font-weight: 700; font-size: 22px; padding: 4px 14px; border-radius: 14px; background: #fff; }
 .row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
-.btn { padding: 10px 22px; font-weight: 800; font-size: 19px; }
+.btn { padding: 10px 22px; font-weight: 600; font-size: 19px; }
 
 @media (max-width: 420px) {
   .speaker { width: 120px; height: 120px; font-size: 52px; }
@@ -94,5 +101,5 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
 /* link back to the Phonics Games home page */
-.back { align-self: flex-start; color: var(--ink-soft); font-weight: 700; font-size: 16px; text-decoration: none; padding: 4px 2px; }
+.back { align-self: flex-start; color: var(--ink-soft); font-weight: 500; font-size: 16px; text-decoration: none; padding: 4px 2px; }
 .back:hover { color: var(--ink); }

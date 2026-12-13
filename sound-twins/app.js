@@ -115,7 +115,6 @@ function homeHtml() {
     ${SETS.map(s => `
       <button class="stk set" data-act="start" data-id="${s.id}">
         <span class="pair">${esc(s.pair)}</span>
-        <span class="sub">${s.sub}</span>
         <span class="ex">${s.pairs.slice(0, 2).map(p => esc(p.join('/'))).join(', ')}</span>
         ${bestStars(s.id)}
       </button>`).join('')}

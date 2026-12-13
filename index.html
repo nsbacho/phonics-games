@@ -6,16 +6,18 @@
 <title>Phonics Games</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Lexend:wght@400;500;600;700&display=swap">
 <style>
 :root {
-  --bg: #E4F2FB;
-  --ink: #1B2F45;
-  --ink-soft: #566B80;
-  --card: #FFFFFF;
-  --sun: #FFC93C;
+  --bg: #FFFFFF;
+  --ink: #1E1B4B;
+  --ink-soft: #6B7280;
+  --card: #F8F7FF;
+  --line: #E0E7FF;
+  --accent: #4F46E5;
+  --accent-soft: #EEF2FF;
   --font-word: 'Andika', 'Comic Sans MS', system-ui, sans-serif;
-  --font-ui: 'Baloo 2', system-ui, sans-serif;
+  --font-ui: 'Lexend', system-ui, sans-serif;
   color-scheme: light;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
@@ -26,14 +28,14 @@ html, body { height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 17px; line-height: 1.4; }
 main { max-width: 720px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px; display: grid; gap: 24px; }
 header { text-align: center; display: grid; gap: 4px; }
-h1 { margin: 0; font-family: var(--font-word); font-weight: 700; font-size: 40px; line-height: 1.05; }
+h1 { margin: 0; font-weight: 700; font-size: 34px; line-height: 1.1; letter-spacing: -1px; }
 header p { margin: 0; color: var(--ink-soft); }
 .games { display: grid; gap: 16px; }
-.game { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; padding: 18px 20px; background: var(--card); color: inherit; text-decoration: none; border: 3px solid var(--ink); border-radius: 20px; box-shadow: 0 5px 0 var(--ink); transition: transform .08s, box-shadow .08s; }
-.game:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
-.game:focus-visible { outline: 3px solid #2F7FC1; outline-offset: 3px; }
-.badge { width: 72px; height: 72px; border-radius: 50%; background: var(--sun); border: 3px solid var(--ink); display: grid; place-items: center; font-size: 34px; }
-.game h2 { margin: 0; font-family: var(--font-word); font-weight: 700; font-size: 28px; line-height: 1.1; }
+.game { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; padding: 18px 20px; background: var(--card); color: inherit; text-decoration: none; border: 1.5px solid var(--line); border-radius: 16px; transition: transform .08s, background-color .08s; }
+.game:active { transform: scale(.98); background: var(--accent-soft); }
+.game:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.badge { width: 72px; height: 72px; border-radius: 50%; background: var(--accent-soft); display: grid; place-items: center; font-size: 34px; }
+.game h2 { margin: 0; font-weight: 600; font-size: 28px; line-height: 1.1; }
 .game p { margin: 2px 0 0; color: var(--ink-soft); font-size: 16px; }
 @media (prefers-reduced-motion: reduce) { .game { transition: none; } }
 </style>
