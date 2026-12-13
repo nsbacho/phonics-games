@@ -20,7 +20,8 @@
 `tools/process_takes.py` splits takes on silence, checks word counts against `tools/takes.json`, filters rumble (80 Hz high-pass, light `afftdn`), trims, levels to -18 LUFS and writes 80 kbps mono MP3s. The original takes are not stored in the repo.
 
 ## Current state (December 2026)
-- Sound Twins: 9 groups, 53 pairs, 74 recorded words.
+- Sound Twins Practice (`sound-twins-practice/`): pick a group, tap words to hear them; no scoring.
+- Sound Twins Quiz (`sound-twins/`): 9 groups, 53 pairs, 74 recorded words.
 - Groups: a/e, e/i, a/u, o/u (short vowels); b/p, b/d, l/n (first sound); d/t, n/ng (last sound).
 - Recordings are from the second session (Nov 2, 2026), made in Voice Memos at 64 kbps compressed rather than Lossless.
 

@@ -37,7 +37,7 @@ header p { margin: 0; color: var(--ink-soft); }
 .game:active { transform: scale(.98); background: var(--accent-soft); }
 .game:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .badge { width: 72px; height: 72px; border-radius: 50%; background: var(--accent-soft); display: grid; place-items: center; font-size: 34px; }
-.game h2 { margin: 0; font-weight: 600; font-size: 28px; line-height: 1.1; }
+.game h2 { margin: 0; font-weight: 600; font-size: 23px; line-height: 1.1; }
 .game p { margin: 2px 0 0; color: var(--ink-soft); font-size: 16px; }
 /* Gradient glow */
 body { background: radial-gradient(1200px 500px at 50% -120px, #E0E7FF 0%, #F5F3FF 45%, #FFFFFF 75%) fixed; }
@@ -54,10 +54,17 @@ h1 { background: var(--grad-text); -webkit-background-clip: text; background-cli
     <p>American English phonics games</p>
   </header>
   <nav class="games" aria-label="Games">
-    <a class="game" href="sound-twins/">
-      <span class="badge" aria-hidden="true">🔊</span>
+    <a class="game" href="sound-twins-practice/">
+      <span class="badge" aria-hidden="true">🎧</span>
       <span>
-        <h2>Sound Twins</h2>
+        <h2>Sound Twins Practice</h2>
+        <p>Tap word pairs to hear them.</p>
+      </span>
+    </a>
+    <a class="game" href="sound-twins/">
+      <span class="badge" aria-hidden="true">⭐</span>
+      <span>
+        <h2>Sound Twins Quiz</h2>
         <p>Listen and choose the word you hear.</p>
       </span>
     </a>

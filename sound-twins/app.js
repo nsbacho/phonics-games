@@ -103,7 +103,7 @@ function homeHtml() {
   return `
   <a class="back" href="../">← All games</a>
   <div class="title">
-    <h1><span class="en">Sound Twins</span></h1>
+    <h1><span class="en">Sound Twins Quiz</span></h1>
     <p>Listen and choose the word you hear.</p>
   </div>
   <div class="sets">
