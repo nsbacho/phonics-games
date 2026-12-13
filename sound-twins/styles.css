@@ -39,7 +39,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .set .pair { font-family: var(--font-word); font-weight: 700; font-size: 30px; line-height: 1.1; }
 .set .sub { font-size: 14px; color: var(--ink-soft); }
 .set .ex { font-family: var(--font-word); font-size: 15px; color: var(--ink-soft); }
-.set .best { font-size: 20px; letter-spacing: 2px; line-height: 1.2; }
+.set .best { font-size: 18px; line-height: 1.2; display: flex; gap: 2px; }
 .set .best .off { opacity: .25; }
 .set.mix { background: var(--sun); grid-column: 1 / -1; text-align: center; justify-items: center; }
 .set.mix .pair { font-family: var(--font-ui); font-weight: 800; font-size: 26px; }
@@ -73,8 +73,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* result */
 .result { flex: 1; display: grid; place-content: center; justify-items: center; gap: 16px; text-align: center; }
-.result .stars { font-size: 60px; letter-spacing: 6px; line-height: 1; }
+.result .stars { font-size: 50px; line-height: 1; display: flex; gap: 4px; }
 .off { opacity: .2; }
+.star { display: inline-block; position: relative; }
+.star.half .fill { position: absolute; left: 0; top: 0; width: 50%; overflow: hidden; }
 .result h2 { margin: 0; font-size: 34px; font-weight: 800; }
 .result p { margin: 0; color: var(--ink-soft); font-size: 18px; }
 .missed { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 520px; }

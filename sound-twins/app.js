@@ -65,10 +65,21 @@ function mark(w, o) {
   let j = 0; while (j < w.length - i && j < o.length - i && w[w.length - 1 - j] === o[o.length - 1 - j]) j++;
   return esc(w.slice(0, i)) + '<span class="hl">' + esc(w.slice(i, w.length - j)) + '</span>' + esc(w.slice(w.length - j));
 }
-const starCount = score => score >= 9 ? 3 : score >= 7 ? 2 : 1;
+// Five-star rating: half a star for every correct answer (10 correct = 5 stars).
+const starText = score => (score / 2) + ' of 5 stars';
 // best result as stars on a group button; faded stars if the group hasn't been played
-const bestStars = id => `<span class="best" aria-label="${best[id] != null ? 'Best: ' + starCount(best[id]) + ' of 3 stars' : 'Not played yet'}">${stars(best[id] != null ? starCount(best[id]) : 0)}</span>`;
-function stars(n) { let h = ''; for (let i = 0; i < 3; i++) h += i < n ? '⭐' : '<span class="off">⭐</span>'; return h; }
+const bestStars = id => `<span class="best" aria-label="${best[id] != null ? 'Best: ' + starText(best[id]) : 'Not played yet'}">${stars(best[id] || 0)}</span>`;
+// score = number of correct answers; each star is full, half or empty
+function stars(score) {
+  let h = '';
+  for (let i = 0; i < 5; i++) {
+    const halves = Math.max(0, Math.min(2, score - i * 2));
+    h += halves === 2 ? '<span class="star">⭐</span>'
+       : halves === 1 ? '<span class="star half"><span class="off">⭐</span><span class="fill">⭐</span></span>'
+       : '<span class="star off">⭐</span>';
+  }
+  return h;
+}
 
 function makeRound(setId) {
   const pool = setId === 'mix' ? [].concat(...SETS.map(s => s.pairs)) : SETS.find(s => s.id === setId).pairs;
@@ -141,13 +152,13 @@ function playHtml() {
 }
 
 function resultHtml() {
-  const n = game.score, s = starCount(n);
+  const n = game.score;
   const missed = game.items.filter(it => it.result === 'no');
   const seen = new Set(); const uniq = missed.filter(it => { const k = it.pair.slice().sort().join('/'); if (seen.has(k)) return false; seen.add(k); return true; });
   return `
   <div class="result">
-    <div class="stars">${stars(s)}</div>
-    <h2>${s === 3 ? 'Amazing!' : s === 2 ? 'Great job!' : 'Try again!'}</h2>
+    <div class="stars" aria-label="${starText(n)}">${stars(n)}</div>
+    <h2>${n >= 9 ? 'Amazing!' : n >= 7 ? 'Great job!' : 'Try again!'}</h2>
     <p>${n} / ${ROUND} correct</p>
     ${uniq.length ? `<p>Tap to hear these words again:</p>
       <div class="missed">${uniq.map(it => it.pair.map(w => `<button class="stk" data-act="hear" data-w="${esc(w)}">${esc(w)}</button>`).join('')).join('<span style="align-self:center">·</span>')}</div>` : ''}
