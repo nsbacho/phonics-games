@@ -1,5 +1,5 @@
 /* Sound Twins: one-screen listening game. An indigo "speaker" button on top, two big word cards below.
-   Theme "Calm and clean": white page, one indigo accent, thin borders, Lexend for UI text.
+   Theme "Calm and clean" with "Gradient glow": indigo-to-violet gradients, soft glows, Lexend for UI text.
    Words set in Andika (single-story a, made for early readers). */
 :root {
   --bg: #FFFFFF;
@@ -9,6 +9,8 @@
   --line: #E0E7FF;
   --accent: #4F46E5;
   --accent-soft: #EEF2FF;
+  --grad: linear-gradient(135deg, #4F46E5 0%, #7C3AED 55%, #A855F7 100%);
+  --grad-text: linear-gradient(90deg, #4F46E5, #9333EA);
   --green: #059669;
   --green-soft: #ECFDF5;
   --red: #DC2626;
@@ -103,3 +105,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* link back to the Phonics Games home page */
 .back { align-self: flex-start; color: var(--ink-soft); font-weight: 500; font-size: 16px; text-decoration: none; padding: 4px 2px; }
 .back:hover { color: var(--ink); }
+
+/* Gradient glow: indigo-to-violet gradients, soft colored glows, lifted white cards on a faintly tinted page */
+body { background: radial-gradient(1200px 500px at 50% -120px, #E0E7FF 0%, #F5F3FF 45%, #FFFFFF 75%) fixed; }
+.title h1, .set .pair { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stk { background: #fff; border: 1px solid rgba(99,102,241,.12); border-radius: 20px; box-shadow: 0 1px 2px rgba(30,27,75,.04), 0 8px 24px rgba(79,70,229,.08); }
+.set.mix, .go, .speaker { background: var(--grad); border: none; color: #fff; box-shadow: 0 10px 30px rgba(124,58,237,.35); }
+.set.mix:active:not(:disabled), .go:active:not(:disabled), .speaker:active:not(:disabled) { background: var(--grad); filter: brightness(.92); }
+.set.mix .pair { background: none; color: #fff; }
+.speaker { border-radius: 50%; box-shadow: 0 0 0 14px rgba(139,92,246,.12), 0 14px 40px rgba(124,58,237,.4); }
+.dots i.now { background: var(--grad); }
+.word { border-width: 2px; }
+.word.right { box-shadow: 0 8px 24px rgba(5,150,105,.2); }
+.word.wrong { box-shadow: 0 8px 24px rgba(220,38,38,.15); }

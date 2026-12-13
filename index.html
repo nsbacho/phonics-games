@@ -16,6 +16,8 @@
   --line: #E0E7FF;
   --accent: #4F46E5;
   --accent-soft: #EEF2FF;
+  --grad: linear-gradient(135deg, #4F46E5 0%, #7C3AED 55%, #A855F7 100%);
+  --grad-text: linear-gradient(90deg, #4F46E5, #9333EA);
   --font-word: 'Andika', 'Comic Sans MS', system-ui, sans-serif;
   --font-ui: 'Lexend', system-ui, sans-serif;
   color-scheme: light;
@@ -37,6 +39,11 @@ header p { margin: 0; color: var(--ink-soft); }
 .badge { width: 72px; height: 72px; border-radius: 50%; background: var(--accent-soft); display: grid; place-items: center; font-size: 34px; }
 .game h2 { margin: 0; font-weight: 600; font-size: 28px; line-height: 1.1; }
 .game p { margin: 2px 0 0; color: var(--ink-soft); font-size: 16px; }
+/* Gradient glow */
+body { background: radial-gradient(1200px 500px at 50% -120px, #E0E7FF 0%, #F5F3FF 45%, #FFFFFF 75%) fixed; }
+h1 { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.game { background: #fff; border: 1px solid rgba(99,102,241,.12); border-radius: 20px; box-shadow: 0 1px 2px rgba(30,27,75,.04), 0 8px 24px rgba(79,70,229,.08); }
+.badge { background: var(--grad); }
 @media (prefers-reduced-motion: reduce) { .game { transition: none; } }
 </style>
 </head>
