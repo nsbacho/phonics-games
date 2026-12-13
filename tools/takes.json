@@ -1,0 +1,13 @@
+{
+  "_note": "Words in each recording take, in the order they are spoken. Take 1 is the first file in recording order.",
+  "takes": [
+    ["bad", "bag", "ban", "bang", "bat", "bed", "beg", "bet", "bid"],
+    ["big", "bin", "bit", "bog", "bud", "bug", "but", "cap", "cat"],
+    ["cot", "cup", "cut", "dad", "dig", "dog", "dug", "fan", "fun"],
+    ["had", "hat", "hot", "hut", "lap", "let", "lip", "lit", "lot"],
+    ["mad", "man", "mat", "men", "nap", "net", "nip", "nod", "not"],
+    ["nut", "pad", "pan", "pat", "pen", "pet", "pig", "pin", "ping"],
+    ["pit", "pop", "pup", "ran", "rang", "rob", "rub", "run", "sat"],
+    ["set", "sin", "sing", "sit", "sun", "sung", "tan", "ten", "tin", "win", "wing"]
+  ]
+}

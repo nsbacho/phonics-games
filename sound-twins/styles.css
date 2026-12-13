@@ -1,0 +1,95 @@
+/* Sound Twins: one-screen listening game. A sunny "speaker" button on top, two big word cards below. Words set in Andika (single-story a, made for early readers). */
+:root {
+  --bg: #E4F2FB;
+  --ink: #1B2F45;
+  --ink-soft: #566B80;
+  --card: #FFFFFF;
+  --sun: #FFC93C;
+  --green: #2E9E62;
+  --green-soft: #D4F1DF;
+  --red: #E2533E;
+  --red-soft: #FBDCD6;
+  --chip: #CFE5F4;
+  --font-word: 'Andika', 'Comic Sans MS', system-ui, sans-serif;
+  --font-ui: 'Baloo 2', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing: inherit; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 17px; line-height: 1.4; -webkit-tap-highlight-color: transparent; }
+#app { min-height: 100%; max-width: 720px; margin: 0 auto; box-sizing: border-box; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px 28px; display: flex; flex-direction: column; gap: 20px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #2F7FC1; outline-offset: 3px; }
+.en { font-family: var(--font-word); font-weight: 700; }
+
+.stk { background: var(--card); border: 3px solid var(--ink); border-radius: 20px; box-shadow: 0 5px 0 var(--ink); transition: transform .08s, box-shadow .08s; }
+.stk:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
+.stk:disabled { cursor: default; }
+
+/* home */
+.title { text-align: center; display: grid; gap: 2px; padding-top: 6px; }
+.title h1 { margin: 0; font-size: 38px; font-weight: 800; line-height: 1; }
+.title h1 .en { font-weight: 700; }
+.title p { margin: 0; color: var(--ink-soft); font-size: 17px; }
+.sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.set { padding: 14px 16px 12px; text-align: left; display: grid; gap: 4px; }
+.set .pair { font-family: var(--font-word); font-weight: 700; font-size: 30px; line-height: 1.1; }
+.set .sub { font-size: 14px; color: var(--ink-soft); }
+.set .ex { font-family: var(--font-word); font-size: 15px; color: var(--ink-soft); }
+.set .best { font-size: 14px; font-weight: 700; }
+.set.mix { background: var(--sun); grid-column: 1 / -1; text-align: center; justify-items: center; }
+.set.mix .pair { font-family: var(--font-ui); font-weight: 800; font-size: 26px; }
+.set.mix .sub { color: var(--ink); }
+
+/* play */
+.top { display: flex; align-items: center; gap: 12px; }
+.icon { width: 50px; height: 50px; padding: 0; display: grid; place-items: center; font-size: 22px; flex: none; }
+.dots { flex: 1; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; min-width: 0; }
+.dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); background: var(--card); }
+.dots i.ok { background: var(--green); }
+.dots i.no { background: var(--red); }
+.dots i.now { background: var(--sun); }
+.tag { font-size: 15px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+.play { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; }
+.speaker { width: 140px; height: 140px; border-radius: 50%; background: var(--sun); font-size: 60px; padding: 0; display: grid; place-items: center; }
+.speaker.talking { animation: pulse .9s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.06); } }
+.hint { margin-top: -18px; color: var(--ink-soft); font-weight: 700; font-size: 16px; }
+.words { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; width: 100%; max-width: 560px; }
+.word { font-family: var(--font-word); font-weight: 700; font-size: clamp(48px, 13vw, 84px); line-height: 1; padding: 30px 8px; display: grid; place-items: center; min-width: 0; }
+.word.right { background: var(--green-soft); border-color: var(--green); box-shadow: 0 5px 0 var(--green); animation: pop .35s; }
+.word.wrong { background: var(--red-soft); border-color: var(--red); box-shadow: 0 5px 0 var(--red); animation: shake .35s; }
+.word .hl { color: var(--red); }
+.word.right .hl, .word.reveal .hl { color: var(--green); }
+@keyframes pop { 40% { transform: scale(1.08); } }
+@keyframes shake { 20%,60% { transform: translateX(-7px); } 40%,80% { transform: translateX(7px); } }
+.feedback { min-height: 64px; display: grid; justify-items: center; gap: 10px; text-align: center; }
+.feedback p { margin: 0; font-weight: 700; font-size: 18px; }
+.go { background: var(--green); color: var(--card); padding: 10px 26px; font-weight: 800; font-size: 20px; }
+
+/* result */
+.result { flex: 1; display: grid; place-content: center; justify-items: center; gap: 16px; text-align: center; }
+.result .stars { font-size: 60px; letter-spacing: 6px; line-height: 1; }
+.off { opacity: .2; }
+.result h2 { margin: 0; font-size: 34px; font-weight: 800; }
+.result p { margin: 0; color: var(--ink-soft); font-size: 18px; }
+.missed { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 520px; }
+.missed button { font-family: var(--font-word); font-weight: 700; font-size: 22px; padding: 4px 14px; border-radius: 14px; border-width: 2px; box-shadow: 0 3px 0 var(--ink); }
+.row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.btn { padding: 10px 22px; font-weight: 800; font-size: 19px; }
+
+@media (max-width: 420px) {
+  .speaker { width: 120px; height: 120px; font-size: 52px; }
+  .words { gap: 12px; }
+  .word { padding: 24px 6px; }
+  .sets { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .set .pair { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* link back to the Phonics Games home page */
+.back { align-self: flex-start; color: var(--ink-soft); font-weight: 700; font-size: 16px; text-decoration: none; padding: 4px 2px; }
+.back:hover { color: var(--ink); }
