@@ -1,8 +1,8 @@
 /* Hungry Frog: the child hears a word and taps one of two flies. The frog's tongue grabs it.
    Right word: the frog gulps it down, smiles and burps, and the streak grows.
-   Wrong word: the frog spits it out and the run is over. The longest streak is saved.
+   Wrong word: the frog wobbles and falls off its lily pad into the water, and the run is over. The longest streak is saved.
    Audio is the owner's own recordings only (audio/words/<word>.mp3); no computer speech.
-   The burp, gulp and spit are simple sound effects made with Web Audio, not speech. */
+   The burp, gulp and splash are simple sound effects made with Web Audio, not speech. */
 (function () {
 'use strict';
 
@@ -63,17 +63,18 @@ function burp() {
   o.connect(f).connect(g).connect(c.destination);
   o.start(t); lfo.start(t); o.stop(t + d + .05); lfo.stop(t + d + .05);
 }
-function spit() {
+function splash() {
   const c = ctx(); if (!c) return;
-  const t = c.currentTime, n = Math.floor(c.sampleRate * .22), buf = c.createBuffer(1, n, c.sampleRate), data = buf.getChannelData(0);
-  for (let i = 0; i < n; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
+  const t = c.currentTime, n = Math.floor(c.sampleRate * .7), buf = c.createBuffer(1, n, c.sampleRate), data = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
   const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
-  s.buffer = buf; f.type = 'bandpass'; f.frequency.value = 1800; f.Q.value = .8; g.gain.value = .5;
+  s.buffer = buf; f.type = 'lowpass'; f.frequency.setValueAtTime(3500, t); f.frequency.exponentialRampToValueAtTime(300, t + .6);
+  g.gain.value = .6;
   s.connect(f).connect(g).connect(c.destination); s.start(t);
-  const o = c.createOscillator(), og = c.createGain();      // "ptoo"
-  o.type = 'triangle'; o.frequency.setValueAtTime(300, t); o.frequency.exponentialRampToValueAtTime(120, t + .2);
-  og.gain.setValueAtTime(.2, t); og.gain.exponentialRampToValueAtTime(.0001, t + .22);
-  o.connect(og).connect(c.destination); o.start(t); o.stop(t + .25);
+  const o = c.createOscillator(), og = c.createGain();      // "bloop"
+  o.type = 'sine'; o.frequency.setValueAtTime(180, t + .05); o.frequency.exponentialRampToValueAtTime(520, t + .2);
+  og.gain.setValueAtTime(.0001, t); og.gain.exponentialRampToValueAtTime(.25, t + .07); og.gain.exponentialRampToValueAtTime(.0001, t + .25);
+  o.connect(og).connect(c.destination); o.start(t); o.stop(t + .3);
 }
 
 /* ---------- helpers ---------- */
@@ -161,7 +162,7 @@ function nextQuestion(first) {
   game.target = p[Math.random() < .5 ? 0 : 1];
   game.busy = false;
   const stage = app.querySelector('.stage');
-  stage.querySelectorAll('.fly, .spat, .burp, .tongue').forEach(e => e.remove());
+  stage.querySelectorAll('.fly, .burp, .tongue, .drop, .ripple').forEach(e => e.remove());
   setFrog('');
   game.pair.forEach((w, k) => {
     const b = document.createElement('button');
@@ -225,17 +226,47 @@ async function pick(btn) {
   } else {
     game.over = true;
     setFrog('sad');
-    spit();
-    const s = document.createElement('div'); s.className = 'spat'; s.textContent = w; stage.appendChild(s);
-    const dir = dx < 0 ? -1 : 1;
-    Object.assign(s.style, { left: m.x + 'px', top: m.y + 'px' });
-    await anim(s, [
-      { transform: 'translate(-50%, -50%) scale(.3) rotate(0deg)', opacity: 1 },
-      { transform: `translate(calc(-50% + ${dir * 110}px), calc(-50% - 120px)) scale(1) rotate(${dir * 200}deg)`, opacity: 1, offset: .55 },
-      { transform: `translate(calc(-50% + ${dir * 170}px), calc(-50% + 40px)) scale(.9) rotate(${dir * 360}deg)`, opacity: 0 }
-    ], { duration: 900, easing: 'ease-out' });
+    const frog = frogEl(), dir = dx < 0 ? 1 : -1;      // fall away from the word it tried to eat
     await wait(250);
+    // wobble, then tip off the lily pad and drop into the water
+    await anim(frog, [
+      { transform: 'rotate(0deg)' }, { transform: 'rotate(-9deg)' }, { transform: 'rotate(9deg)' }, { transform: 'rotate(-6deg)' }, { transform: 'rotate(0deg)' }
+    ], { duration: 500, easing: 'ease-in-out', fill: 'none' });
+    const f = centerOf(frog);
+    const fall = anim(frog, [
+      { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },
+      { transform: `translate(${dir * 60}px, -50px) rotate(${dir * 30}deg)`, opacity: 1, offset: .35 },
+      { transform: `translate(${dir * 110}px, 70px) rotate(${dir * 100}deg)`, opacity: 1, offset: .75 },
+      { transform: `translate(${dir * 115}px, 160px) rotate(${dir * 110}deg)`, opacity: 0 }
+    ], { duration: 800, easing: 'ease-in' });
+    await wait(560);
+    makeSplash(stage, f.x + dir * 110, f.y + 40);
+    splash();
+    await fall;
+    await wait(700);
     showOver(w);
+    return;
+  }
+}
+
+// water drops flying up and ripples spreading where the frog lands
+function makeSplash(stage, x, y) {
+  for (let i = 0; i < 2; i++) {
+    const r = document.createElement('div'); r.className = 'ripple';
+    Object.assign(r.style, { left: x + 'px', top: y + 'px' }); stage.appendChild(r);
+    anim(r, [{ transform: 'translate(-50%, -50%) scale(.2)', opacity: .9 }, { transform: 'translate(-50%, -50%) scale(1.6)', opacity: 0 }],
+      { duration: 900, delay: i * 250, easing: 'ease-out' }).then(() => r.remove());
+  }
+  for (let i = 0; i < 10; i++) {
+    const d = document.createElement('div'); d.className = 'drop';
+    Object.assign(d.style, { left: x + 'px', top: y + 'px' }); stage.appendChild(d);
+    const ang = (-160 + i * 140 / 9) * Math.PI / 180, dist = 50 + Math.random() * 50;
+    const ex = Math.cos(ang) * dist, ey = Math.sin(ang) * dist;
+    anim(d, [
+      { transform: 'translate(-50%, -50%) scale(.6)', opacity: 1 },
+      { transform: `translate(calc(-50% + ${ex}px), calc(-50% + ${ey}px)) scale(1)`, opacity: 1, offset: .55 },
+      { transform: `translate(calc(-50% + ${ex * 1.3}px), calc(-50% + ${ey * .2 + 40}px)) scale(.7)`, opacity: 0 }
+    ], { duration: 750, easing: 'ease-out' }).then(() => d.remove());
   }
 }
 

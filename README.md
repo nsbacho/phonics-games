@@ -14,7 +14,7 @@ The child hears one word and taps which of two look-alike words it was, such as 
 
 All audio is recordings of a real voice, not computer speech.
 ### Hungry Frog
-The child hears a word and taps one of two flies. The frog's tongue grabs it: the right word gets a happy burp and the streak grows, the wrong word gets spat out and ends the run. The longest streak is saved on the device. Word pairs come from all Sound Twins groups.
+The child hears a word and taps one of two flies. The frog's tongue grabs it: the right word gets a happy burp and the streak grows, the wrong word makes the frog fall into the water and ends the run. The longest streak is saved on the device. Word pairs come from all Sound Twins groups.
 
 ## Project layout
 

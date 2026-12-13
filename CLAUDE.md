@@ -22,7 +22,7 @@
 ## Current state (December 2026)
 - Sound Twins Practice (`sound-twins-practice/`): pick a group, tap words to hear them; no scoring.
 - Sound Twins Quiz (`sound-twins/`): 9 groups, 53 pairs, 74 recorded words.
-- Hungry Frog (`frog/`): endless streak game on all Sound Twins pairs; tap the heard word, wrong word ends the run; best streak in `st.frogBest`. Burp, gulp and spit are Web Audio sound effects (not speech).
+- Hungry Frog (`frog/`): endless streak game on all Sound Twins pairs; tap the heard word, wrong word ends the run; best streak in `st.frogBest`. Wrong answer: frog falls into the water. Burp, gulp and splash are Web Audio sound effects (not speech).
 - Groups: a/e, e/i, a/u, o/u (short vowels); b/p, b/d, l/n (first sound); d/t, n/ng (last sound).
 - Recordings are from the second session (Nov 2, 2026), made in Voice Memos at 64 kbps compressed rather than Lossless.
 
