@@ -1,8 +1,8 @@
 /* Hungry Frog: the child hears a word and taps one of two flies. The frog's tongue grabs it.
-   Right word: the frog gulps it down, smiles and burps, and the streak grows.
+   Right word: the frog gulps it down, smiles and shows "BURP!" (no burp sound), and the streak grows.
    Wrong word: the frog wobbles and falls off its lily pad into the water, and the run is over. The longest streak is saved.
    Audio is the owner's own recordings only (audio/words/<word>.mp3); no computer speech.
-   The burp, gulp and splash are simple sound effects made with Web Audio, not speech. */
+   The gulp and splash are simple sound effects made with Web Audio, not speech. */
 (function () {
 'use strict';
 
@@ -29,8 +29,11 @@ function playWord(w) {
   stopWord(); const my = seq;
   return new Promise(res => {
     let done = false; const fin = () => { if (!done) { done = true; if (my === seq) talking(false); res(); } };
-    player.onended = fin; player.onerror = fin; setTimeout(fin, 4000);
-    player.src = clipUrl(w);
+    player.onended = fin; player.onerror = () => { player.dataset.word = ""; fin(); }; setTimeout(fin, 4000);
+    // Setting src again makes the browser reload the file, which caused the replay delay.
+    // For the same word, just rewind and play the clip that is already loaded.
+    const url = clipUrl(w);
+    if (player.dataset.word !== w) { player.src = url; player.dataset.word = w; }
     try { player.currentTime = 0; } catch (e) {}
     talking(true);
     const pr = player.play(); if (pr && pr.catch) pr.catch(fin);
@@ -50,18 +53,6 @@ function gulp() {
   o.type = 'sine'; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(140, t + .16);
   g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.35, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .18);
   o.connect(g).connect(c.destination); o.start(t); o.stop(t + .2);
-}
-function burp() {
-  const c = ctx(); if (!c) return;
-  const t = c.currentTime + .05, d = .55;
-  const o = c.createOscillator(), lfo = c.createOscillator(), lfoGain = c.createGain(), g = c.createGain(), f = c.createBiquadFilter();
-  o.type = 'sawtooth'; o.frequency.setValueAtTime(105, t); o.frequency.linearRampToValueAtTime(70, t + d);
-  lfo.frequency.value = 28; lfoGain.gain.value = .12;            // the rattle
-  f.type = 'lowpass'; f.frequency.value = 700; f.Q.value = 6;
-  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.3, t + .04); g.gain.setValueAtTime(.3, t + d * .6); g.gain.exponentialRampToValueAtTime(.0001, t + d);
-  lfo.connect(lfoGain).connect(g.gain);
-  o.connect(f).connect(g).connect(c.destination);
-  o.start(t); lfo.start(t); o.stop(t + d + .05); lfo.stop(t + d + .05);
 }
 function splash() {
   const c = ctx(); if (!c) return;
@@ -218,7 +209,6 @@ async function pick(btn) {
     if (game.streak > best) { best = game.streak; store.set('frogBest', best); }
     updateScore();
     setFrog('happy');
-    burp();
     const b = document.createElement('div'); b.className = 'burp'; b.textContent = 'BURP!'; stage.appendChild(b);
     await wait(1100);
     if (!game || game.over) return;
